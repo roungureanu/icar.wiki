@@ -1,1 +1,1 @@
-Pe 11 la ora 10 se mai pun intrebari.
+Sambata, 11 mai la ora 10 se mai pun intrebari despre etapa a doua.
