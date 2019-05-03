@@ -6,3 +6,4 @@ def f(name):
 	else:
 		return "naaa"
 `
+![Function to test](http://i64.tinypic.com/ery8hu.png)
