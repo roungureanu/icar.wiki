@@ -10,3 +10,13 @@ Table creation/deletion/change.)
 Import from/export to one other format: text (tab-separated), CSV, XML, etc.)
 ## 3. Interfete cu utilizatorul
 (Command-line and graphical interface.)
+
+# Etapa 2 - Testare
+## 1. Testarea modulelor de management al bazei de date
+## 2. Testarea operatiilor pe tabele
+## 3. Testarea interfetelor cu utilizatorul
+
+# Etapa 3 - Utilizarea asertiunilor
+## 1. Utilizarea aseriunilor in modulul de management al bazei de date
+## 2. Utilizarea asertiunilor in operatiile pe tabele
+## 3. Utilizarea asertiunilor in codul pentru interfetele cu utilizatorul
