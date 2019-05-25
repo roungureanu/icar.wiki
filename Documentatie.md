@@ -1,6 +1,8 @@
 # Descriere
 Aplicatia noastra face managementul unei baze de date. Aceasta a fost dezvoltata in python. O baza de date este un dosar pe disc ce contine fisere in formatul csv care contin valorile din tabele si fisiere cu metadatele asociate unei tabele. 
 
+***
+
 # Etapa 1 - Dezvoltarea aplicatiei
 ## 1. Managementul bazei de date
 (aici vor intra Database creation/deletion/change.
