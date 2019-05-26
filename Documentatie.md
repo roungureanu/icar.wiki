@@ -1,6 +1,6 @@
 # Descriere
-Aplicatia noastra face managementul unei baze de date. Aceasta a fost dezvoltata in python. O baza de date este un dosar pe disc ce contine fisere in formatul csv care contin valorile din tabele si fisiere cu metadatele asociate unei tabele. 
-Testarea s-a facut cu ajutorul modulului unittest din python, care suporta si mocking-ul, iar code coverage-ul a fost verificat cu modulul coverage.
+Aplicatia noastra face managementul unei baze de date. Aceasta a fost dezvoltata folosind limbajul de programare Python. O baza de date este un dosar pe disc ce contine fisere in formatul csv care contin valorile din tabele si fisiere cu metadatele asociate unei tabele. 
+Testarea s-a facut cu ajutorul modulului unittest din python, care suporta si mocking-ul, code coverage-ul a fost verificat folosidn modulul coverage iar etapa de asertiuni a fost realizata folosind asertiunile prezente in limbajul Python.
 
 ***
 
