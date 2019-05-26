@@ -114,7 +114,6 @@ In cadrul acestui modul, au fost adaugate 57 de unit-teste. In continuare, vom p
   * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
   * nume de tabel care nu exista: `(1, 'Error: Table doesn't exist.')`
   * nume de coloana care nu exista: `(1, 'Error: Column doesn't exist.')`
-
 ### Unghianu Anda
 ***
 
@@ -140,6 +139,14 @@ S-a tinut cont si de rezultatul modulului de coverage, care arata liniile ce nu 
 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
+Asertiunile folosite in cadrul acestui modul au folosit la verificarea parametrilor, spre exemplu:
+`assert isinstance(database_name, str)` pentru a verifica tipul de date prrimit(care trebuie sa fie string) si `assert database_name.isalnum()` (pentru a verifica daca numele dat este alfa-numeric).
+Alte assert-uri folosite au avut scopul de a ne asigura ca un db sau un tabel ce urmeaza a fi modificate chiar exista pe disc ca in exemplu urmator: `assert os.path.exists(dirPath)`, sau in mod contrar ca nu exista in cazul in care este apelata o functie de creare.
+In cadrul functiei de creare a unui tabel, ne asiguram ca parametrii sunt valizi verificand ca lungimea numelor coloanelor este egala cu lungimea tipurilor lor: `assert len(columns) == len(types)` dar si asigurand ca tipurile primite se incadreaza in tipurile acceptate de aplicatie: `assert types[i] in constants.VALID_COLUMN_TYPES`.
+In functia de adaugare a unei coloane noi in cadrul unui tabel, ne asiguram ca acea coloana nu exista deja: `assert column_name not in columns`, iar dupa adaugarea sa, ne asiguram ca aceasta se afla acum in lista de coloane folosind aceeasi asertiune.
+### Unghianu Anda
+***
+
 ## 2. Utilizarea asertiunilor in operatiile pe tabele
 
 In modului de operatii pe tabele s-au folosit asertiunile pentru a verifica daca parametrii functiilor sunt de tipul asteptat (python foloseste dynamic typing), daca exista path-urile cu care se lucreaza pe disc.
