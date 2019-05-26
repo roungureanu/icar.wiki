@@ -88,9 +88,7 @@ In total exista 13 pagini:
 
 ### Ungureanu Robert-Mihail
 
-
 ## 4.2 Interfata de la linia de comanda
-
 
 # Etapa 2 - Testare
 ## 1. Testarea modulelor de management al bazei de date
@@ -260,5 +258,7 @@ In parser-ul de XML-uri au fost folosite asertiuni pentru a valida ca fisierele 
 ## 4.1 Utilizarea asertiunilor in codul pentru interfata grafica
 
 In cadrul interfetei grafice au fost folosite asertiuni, in special in functiile de callback, pentru a valida faptul ca ce a introdus utilizatorul in input-uri consta intr-o valoare valida, de exemplu faptul ca a introdus o valoare de tip string.
+
+### Ungureanu Robert-Mihail
 
 ## 4.2 Utilizarea asertiunilor in codul pentru interfata de la linia de comanda
