@@ -55,4 +55,10 @@ S-a tinut cont si de rezultatul modulului de coverage, care arata liniile ce nu 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
 ## 2. Utilizarea asertiunilor in operatiile pe tabele
+
+In modului de operatii pe tabele s-au folosit asertiunile pentru a verifica daca parametrii functiilor sunt de tipul asteptat (python foloseste dynamic typing), daca exista path-urile cu care se lucreaza pe disc.
+
+S-a folosit o asertiune pentru a verifica daca fisierul de metadate are acelasi numar de coloane cu cel de date, una pentru a verifica daca avem un operator boolean in dictionarele de filtre.
+O alta verificare s-a facut pentru a vedea daca s-a sters o linie dupa operatia de delete si daca s-a adaugat o linie dupa o operatie de insert. Cand s-a folosit vreun nume de coloana de la utilizator, s-a verificat daca acel nume este si in tabelul de metadate.
+
 ## 3. Utilizarea asertiunilor in codul pentru interfetele cu utilizatorul
