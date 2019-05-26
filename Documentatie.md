@@ -227,6 +227,8 @@ Pentru cele 13 pagini s-au scris urmatoarele teste
 - Pagina pentru eliminat coloane
     => Teste pentru crearea paginii si pentru functia de callback
 
+## 4.2 Testarea interfetei de la linia de comanda
+
 ### Ungureanu Robert-Mihail
 
 # Etapa 3 - Utilizarea asertiunilor
