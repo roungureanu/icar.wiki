@@ -21,7 +21,6 @@ In cadrul acestui modul au fost implementate 11 functii, dintre care patru tin d
 ### Unghianu Anda
 ***
 
-Table creation/deletion/change.)
 ## 2. Operatii pe tabele
 (Operations on tables: record insertion/deletion/update, selection.
 Import from/export to one other format: text (tab-separated), CSV, XML, etc.)
