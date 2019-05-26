@@ -60,5 +60,7 @@ In modului de operatii pe tabele s-au folosit asertiunile pentru a verifica daca
 
 S-a folosit o asertiune pentru a verifica daca fisierul de metadate are acelasi numar de coloane cu cel de date, una pentru a verifica daca avem un operator boolean in dictionarele de filtre.
 O alta verificare s-a facut pentru a vedea daca s-a sters o linie dupa operatia de delete si daca s-a adaugat o linie dupa o operatie de insert. Cand s-a folosit vreun nume de coloana de la utilizator, s-a verificat daca acel nume este si in tabelul de metadate.
+### Cosmina Asofiei
+***
 
 ## 3. Utilizarea asertiunilor in codul pentru interfetele cu utilizatorul
