@@ -18,7 +18,7 @@ Functia update foloseste filtre pentru a decide unde sa inlocuiasca valori, nume
 Toate operatiunile suporta ca parametrul legat de numele coloanelor sa fie "*". Acest caz este tratat in metoda filter_columns, care verifica validitatea numelor de coloane primite ca parametru (daca sunt de tipul si lungimea specificate de fisierul de metadate, daca se gasesc in tabel) si returneaza un view continand coloanele selectate.
 Operatia de filtrare verifica validitatea dictionarului cu filtre si trateaza diferit operatiile de select si delete. Pentru select se returneaza view-ul asteptat, iar pentru delete se sterg liniile vizate din tabel.
 Filtrele se aplica succesiv asupra unui view. Fiecare filtru din dictionar este verificat(sa fie de tipul corect si sa contina valorile asteptate), apoi este aplicat in functie de tipul operatorului dintre filtre. De exemplu, daca avem operatorul "or", orice linie selectata se adauga la view, iar daca avem "and", liniile ce nu corespund se scot din acesta (in caz ca existau deja linii in view, altfel se adauga). Pentru fiecare operatie booleana se verifica tipul de operator si tipul de data al valorilor implicate.
-# Cosmina Asofiei
+### Cosmina Asofiei
 ***
 
 ## 3. Interfete cu utilizatorul
