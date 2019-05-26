@@ -40,7 +40,13 @@ Filtrele se aplica succesiv asupra unui view. Fiecare filtru din dictionar este 
 ### Cosmina Asofiei
 ***
 
-## 3. Interfete cu utilizatorul
+## 3. Export-ul si Import-ul unei tabele.
+
+Aplicatia permite efectuare unui export/import in format XML a unei tabele dintr-o baza de date. Am implementat un parser care permite citirea unui fisier XML si transformarea elementelor in obiecte specifice Python. In momentul in care se realizeaza un export, aplicatia preia intrarile din tabela, cat si metadatale (informatii despre coloane), si creaza o ierarhie de obiecte specifica documentului in cauza. Aceasta ierarhie de elemente poate fi scrisa intr-un fisier pe disc (in format XML) si in felul acesta se realizeaza export-ul. Pentru realizarea import-ului se citeste fisierul ce doreste a fi importat, si se creaza obiecte Python asociate acestui document. Aceste obiecte sunt folosite pentru a obtine metadatele si intrarile din tabela si sunt folosite atunci cand se apeleaza din modulul table_operations.py functiile pentru a crea o tabela si pentru a insera intrari in aceasta. In momentul in care se realizeaza un import se valideaza faptul ca fisierul XML-ul este conform specificatiilor.
+
+### Ungureanu Robert-Mihail
+
+## 4. Interfete cu utilizatorul
 (Command-line and graphical interface.)
 
 # Etapa 2 - Testare
