@@ -45,6 +45,79 @@ Filtrele se aplica succesiv asupra unui view. Fiecare filtru din dictionar este 
 
 # Etapa 2 - Testare
 ## 1. Testarea modulelor de management al bazei de date
+In cadrul acestui modul, au fost adaugate 57 de unit-teste. In continuare, vom prezenta testele pentru fiecare functie implementata alaturi de rezultatul asteptat al functiei apelate.
+* create_database - 3 teste: 
+  * nume de db valid: `(0, 'Success: Database created.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de db care deja exista: `(1, 'Error: Database already exists.')`
+* delete_database - 3 teste:
+  * nume de db valid: `(0, 'Success: Database deleted.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+* create_table - 8 teste:
+  * parametri valizi: `(0, 'Success: Table created.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de tabel invalid: `(1, 'Error: Invalid table name.')`
+  * nume de tabel care deja exista: `(1, 'Error: Table already exists.')`
+  * lista types invalida: `(1, 'Error: Invalid column types.')`
+  * lista sizes cu valori foarte mari: `(0, 'Success: Table created.')`
+  * lista columns invalida: `(1, 'Error: Invalid column name.')`
+* delete_table - 5 teste:
+  * parametri valizi: `(0, 'Success: Table deleted.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de tabel care nu exista: `(1, 'Error: Table doesn\'t exist.')`
+  * nume de tabel invalid: `(1, 'Error: Invalid table name.')`
+* database_exists: 3 teste:
+  * db care exista: `True`
+  * db care nu exista: `False`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+* list_databases: 2 teste:
+  * verificare tip corect (sa returneze o lista) 
+  * verificare ca un db abia creat se afla in lista
+* list_tables: 2 teste:
+  * verificare tip corect (sa returneze o lista) 
+  * verificare ca un tabel abia creat se afla in lista
+* rename_table: 7 teste:
+  * parametri valizi: `(0, 'Success: Table renamed.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+  * nume de tabel nou care deja exista: `(1, 'Error: New table already exists.')`
+  * nume de tabel vechi care nu exista: `(1, 'Error: Old table doesn't exist.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de tabel vechi invalid: `(1, 'Error: Invalid old table name.')`
+  * nume de tabel nou invalid: `(1, 'Error: Invalid new table name.')`
+* add_column: 8 teste:
+  * parametri valizi: `(0, 'Success: Column added.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de tabel invalid: `(1, 'Error: Invalid table name.')`
+  * nume de coloana invalid: `(1, 'Error: Invalid column name.')`
+  * tip de coloana invalid: `(1, 'Error: Invalid type.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+  * nume de tabel care nu exista: `(1, 'Error: Table doesn't exist.')`
+  * nume de coloana care deja exista: `(1, 'Error: Column already exists.')`
+* rename_column: 9 teste:
+  * parametri valizi: `(0, 'Success: Column renamed.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de tabel invalid: `(1, 'Error: Invalid table name.')`
+  * nume de coloana veche invalid: `(1, 'Error: Invalid old column name.')`
+  * nume de coloana noua invalid: `(1, 'Error: Invalid new column name.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+  * nume de tabel care nu exista: `(1, 'Error: Table doesn't exist.')`
+  * nume de coloana veche care nu exista: `(1, 'Error: Column doesn't exist.')`
+  * nume de coloana noua care deja exista: `(1, 'Error: Column already exists.')`
+* remove_column: 7 teste:
+  * parametri valizi: `(0, 'Success: Column renamed.')`
+  * nume de db invalid: `(1, 'Error: Invalid database name.')`
+  * nume de tabel invalid: `(1, 'Error: Invalid table name.')`
+  * nume de coloana invalid: `(1, 'Error: Invalid column name.')`
+  * nume de db care nu exista: `(1, 'Error: Database doesn't exist.')`
+  * nume de tabel care nu exista: `(1, 'Error: Table doesn't exist.')`
+  * nume de coloana care nu exista: `(1, 'Error: Column doesn't exist.')`
+
+### Unghianu Anda
+***
+
 ## 2. Testarea operatiilor pe tabele
 
 Prima verificare a fost facuta asupra modului in care modulul verifica validitatea parametrilor bazei de date (numele acesteia, numele tabelului, al fisierului de metadate etc). S-au dat la intrare date valide si date invalide (nume gresite te db sau tabel) si s-a verificat daca se creeaza sau nu obiectul. O eroare care a fost identificata aici a fost ca la functia care seteaza un nou tabel se schimba numele tabelului tinut in memorie. Asta nu afecteaza cu nimic operatiile ulterioare, pentru ca nu se schimba si componenta valorilor din memorie, dar ar fi de preferat sa avem in memorie numele corect.
