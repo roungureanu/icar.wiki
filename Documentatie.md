@@ -42,12 +42,55 @@ Filtrele se aplica succesiv asupra unui view. Fiecare filtru din dictionar este 
 
 ## 3. Export-ul si Import-ul unei tabele.
 
-Aplicatia permite efectuare unui export/import in format XML a unei tabele dintr-o baza de date. Am implementat un parser care permite citirea unui fisier XML si transformarea elementelor in obiecte specifice Python. In momentul in care se realizeaza un export, aplicatia preia intrarile din tabela, cat si metadatale (informatii despre coloane), si creaza o ierarhie de obiecte specifica documentului in cauza. Aceasta ierarhie de elemente poate fi scrisa intr-un fisier pe disc (in format XML) si in felul acesta se realizeaza export-ul. Pentru realizarea import-ului se citeste fisierul ce doreste a fi importat, si se creaza obiecte Python asociate acestui document. Aceste obiecte sunt folosite pentru a obtine metadatele si intrarile din tabela si sunt folosite atunci cand se apeleaza din modulul table_operations.py functiile pentru a crea o tabela si pentru a insera intrari in aceasta. In momentul in care se realizeaza un import se valideaza faptul ca fisierul XML-ul este conform specificatiilor.
+Aplicatia permite efectuare unui export/import in format XML a unei tabele dintr-o baza de date. Am implementat un parser care permite citirea unui fisier XML si transformarea elementelor in obiecte specifice Python. 
+
+In momentul in care se realizeaza un export, aplicatia preia intrarile din tabela, cat si metadatale (informatii despre coloane), si creaza o ierarhie de obiecte specifica documentului in cauza. Aceasta ierarhie de elemente poate fi scrisa intr-un fisier pe disc (in format XML) si in felul acesta se realizeaza export-ul. 
+
+Pentru realizarea import-ului se citeste fisierul ce doreste a fi importat, si se creaza obiecte Python asociate acestui document. Aceste obiecte sunt folosite pentru a obtine metadatele si intrarile din tabela si sunt folosite atunci cand se apeleaza din modulul table_operations.py functiile pentru a crea o tabela si pentru a insera intrari in aceasta. In momentul in care se realizeaza un import se valideaza faptul ca fisierul XML-ul este conform specificatiilor.
 
 ### Ungureanu Robert-Mihail
 
 ## 4. Interfete cu utilizatorul
-(Command-line and graphical interface.)
+
+## 4.1 Interfata grafica
+
+Interfata grafica a fost realizata in Python si consta intr-o aplicatie de tip Desktop. Aceasta are acces la modulele pentru interactiunea cu bazele de date si cu tabelele si ofera utilizatorului un mecanism prin care sa interactioneze cu acestea. Interfata grafica este alcatuita din mai multe module care reprezinta cate o pagina.
+
+In total exista 13 pagini:
+- Pagina principala:
+    =>  Se poate deschide o baza de date (baza de date curenta, care va fi folosita pentru urmatoarele operatii), se poate deschide un tabel si se pot efectua operatii asupra acestuia (inserari, actualizari, stergeri), cat si asupra bazei de date (cum ar fi creare de tabele noi, stergeri de tabele, stergeri de baze de date). Pagina principala afiseaza si mesaje de succes/eroare cat si baza de date si tabela selectata.
+- Pagina pentru creat baze de date
+    => Contine un input pentru a introduce numele bazei de date, butoane pentru confirmat si pentru navigat inapoi.
+- Pagina pentru sters baze de date
+    => Contine un meniu pentru a selecta baza de date care sa fie stearsa cat si butoane pentru confirmat si navigat inapoi.
+- Pagina pentru creat tabele
+    => Contine input pentru numele tabelei, si input pentru a introduce un nume de coloana, tipul acestei coloane si dimensiunea ei. Exista butoane ce permit adaugarea de astfel de input-uri noi astfel incat sa pot fi create mai multe coloane deodata. De asemenea exista butoane pentru a sterge aceste fragmente de meniu.
+- Pagina pentru sters tabele
+    => Contine meniu pentru sters o tabela dintr-o baza de date, pe baza numelui acesteia
+- Pagina pentru vizualizat intrarile din tabela selectata
+    => Contine butoane in functie de coloanele din tabela si se pot alege pentru fiecare coloana o valoare si un operator pe baza caruia sa se faca comparatia cu valoarea aleasa (cum ar fi operatorul de egalitate, diferit, mai mare, etc.). Pagina ofera si suport pentru a alege daca filtrarea pe baza a mai multor coloane sa foloseasca operatorul logic AND sau OR.
+    => Intrarile filtrate sunt afisate intr-un chenar care poate fi scrolled atat pe orizontala cat si pe verticala.
+    => Se poate realiza de asemenea si o proiectie a anumitor campuri astfel incat sa nu fie afisate toate coloanele.
+- Pagina pentru inserat intrari noi in tabela selectata
+    => Contine intrari generate dinamic in functie de coloanele din tabela si butoane pentru confirmat inserarea respectiv pentru navigat inapoi
+- Pagina pentru sters intrari
+    => Contine o serie de butoane si de intrari (generate dinamic in functie de coloanele din tabel) care permit filtrarea intrarilor si stergerea celor care respecta aceste conditii. Filtrarea se realizeaza in mod similar ca pe pagina pentru vizualizat intrarile dintr-o tabela.
+- Pagina pentru actualizat intrari
+    => Similara cu pagina pentru sters/vizualizat intrari. Contine intrari pentru a specifica cu ce valori sa fie actualizate intrarile filtrate.
+- Pagina pentru export
+    => Contine butoane pentru a alege calea directorului in care sa se faca export. In cazul in care fisierul destinatie exista deja, se va genera un alt nume si se va face export-ul abia cu un nume de fisier care nu este folosit.
+- Pagina pentru import
+    => Contine butoane pentru a alege de pe disc fisierul care contine XML-ul folosit pentru realizarea import-ului/
+- Pagina pentru adaugat coloane
+    => Contine intrari pentru a alege numele noii coloane, tipul acesteia, dimensiuna ei si functia pentru adaugat coloana si pentru navigat pe pagina anterioara.
+- Pagina pentru eliminat coloane
+    => Contine un meniu folosit pentru a selecta coloana ce trebuie eliminata, buton de confirmare si buton pentru navigat inapoi.
+
+## Ungureanu Robert-Mihail
+
+
+## 4.2 Interfata de la linia de comanda
+
 
 # Etapa 2 - Testare
 ## 1. Testarea modulelor de management al bazei de date
