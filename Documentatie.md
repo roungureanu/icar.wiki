@@ -86,7 +86,7 @@ In total exista 13 pagini:
 - Pagina pentru eliminat coloane
     => Contine un meniu folosit pentru a selecta coloana ce trebuie eliminata, buton de confirmare si buton pentru navigat inapoi.
 
-## Ungureanu Robert-Mihail
+### Ungureanu Robert-Mihail
 
 
 ## 4.2 Interfata de la linia de comanda
@@ -184,6 +184,17 @@ S-a tinut cont si de rezultatul modulului de coverage, care arata liniile ce nu 
 ### Cosmina Asofiei
 ***
 
+## Testarea parser-ului de XML-uri
+
+Am scris 23 de teste pentru parser-ul de XML-uri. Testele au fost scrise si pentru a testa functiile ce scriu pe disc obiectele asociate unor elemente XML cat si pentru functiile ce construiesc ierarhia de obiecte pe baza unui fisier XML.
+
+Testele scrise sunt urmatoarele:
+- teste pentru fisiere XML cu tag-uri valide
+- teste pentru fisiere XML cu tag-uri invalide - caz in care ne asteptam ca fisierul sa nu fie parsat si sa nu obtinem o ierarhie de obiecte
+- teste pentru scrierea pe disc a obiectelor asociate unor elemente dintr-un document XML (Cu sau fara identare)
+
+### Ungureanu Robert-Mihail
+
 ## 4. Testarea interfetelor cu utilizatorul
 ## 4.1 Testarea interfetei grafice
 
@@ -218,7 +229,7 @@ Pentru cele 13 pagini s-au scris urmatoarele teste
 - Pagina pentru eliminat coloane
     => Teste pentru crearea paginii si pentru functia de callback
 
-
+### Ungureanu Robert-Mihail
 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
@@ -239,4 +250,15 @@ O alta verificare s-a facut pentru a vedea daca s-a sters o linie dupa operatia 
 ### Cosmina Asofiei
 ***
 
-## 3. Utilizarea asertiunilor in codul pentru interfetele cu utilizatorul
+## 3. Utilizarea asertiunilor in parser-ul de XML-uri
+
+In parser-ul de XML-uri au fost folosite asertiuni pentru a valida ca fisierele la care se face import exista pe disc respectiv ca argumentele primite de catre functie au tipul de date necesar (cum ar fi caile fisierelor de pe disc sunt de tip string).
+
+### Ungureanu Robert-Mihail
+
+## 4. Utilizarea asertiunilor in codul pentru interfetele cu utilizatorul
+## 4.1 Utilizarea asertiunilor in codul pentru interfata grafica
+
+In cadrul interfetei grafice au fost folosite asertiuni, in special in functiile de callback, pentru a valida faptul ca ce a introdus utilizatorul in input-uri consta intr-o valoare valida, de exemplu faptul ca a introdus o valoare de tip string.
+
+## 4.2 Utilizarea asertiunilor in codul pentru interfata de la linia de comanda
