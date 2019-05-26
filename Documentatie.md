@@ -184,7 +184,41 @@ S-a tinut cont si de rezultatul modulului de coverage, care arata liniile ce nu 
 ### Cosmina Asofiei
 ***
 
-## 3. Testarea interfetelor cu utilizatorul
+## 4. Testarea interfetelor cu utilizatorul
+## 4.1 Testarea interfetei grafice
+
+Am scris 57 de teste pentru interfata grafica. A fost testata fiecare pagina in parte (asadar fiecare modul asociat unei pagini).
+Pentru fiecare pagina au fost scrise teste pentru a valida faptul ca butoanele/meniurile/input-urile sunt create si au fost testate si functiile de callback asociate butoanelor. Functiile pentru interactiunae cu baza de date si tabelele au fost mocked.
+
+Pentru cele 13 pagini s-au scris urmatoarele teste
+- Pagina principala:
+    =>  Teste pentru creat butoanele, teste pentru functiile de callback (navigare pe alte pagini), teste pentru mesajele de eroare si de succes afisate
+- Pagina pentru creat baze de date
+    => Teste pentru crearea butoanelor, teste pentru functiile de callback asociate butonului de confirmare a crearii bazei de date (nume de baza de date specificat valid in input respectiv nume de baza de date invalid in input-ul de pe pagina).
+- Pagina pentru sters baze de date
+    => Teste pentru crearea butoanelor, teste pentru functia de callback (stergerea unei baze de date, stergerea bazei de date selectata)
+- Pagina pentru creat tabele
+    => Teste pentru creat meniul, butoanele, intrarile asociate coloanelor noi, teste pentru functiile de callback
+- Pagina pentru sters tabele
+    => Teste pentru crearea butoanelor si pentru functiile de callback.
+- Pagina pentru vizualizat intrarile din tabela selectata
+    => Teste pentru crearea de butoane, vizualizat intrarile si functiile de callback pentru filtrat intrarile.
+- Pagina pentru inserat intrari noi in tabela selectata
+    => Teste pentru creat butoane si inserat atat intrari noi valide cat si invalide.
+- Pagina pentru sters intrari
+    => Test pentru crearea paginii, filtrat intrari si functia de callback
+- Pagina pentru actualizat intrari
+    => Test pentru crearea paginii si efectuat actualizari atat valide cat si invalide (prin intermediul functiei de callback.)
+- Pagina pentru export
+    => Teste pentru crearea paginii si efectuarea export-ului (atat intr-un director in care deja exista fisierul de export cat si pentru director in care nu exista fisierul. S-a folosit mocking pentru functiile de sistem care verifica daca un fisier exista pe disc)
+- Pagina pentru import
+    => Teste pentru crearea paginii si pentru callback-ul de efectuare a import-ului (atat dintr-un fisier valid cat si dintr-un fisier invalid)
+- Pagina pentru adaugat coloane
+    => Teste pentru crearea paginii si pentru functia de callback
+- Pagina pentru eliminat coloane
+    => Teste pentru crearea paginii si pentru functia de callback
+
+
 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
