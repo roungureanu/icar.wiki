@@ -182,7 +182,7 @@ S-a tinut cont si de rezultatul modulului de coverage, care arata liniile ce nu 
 ### Cosmina Asofiei
 ***
 
-## Testarea parser-ului de XML-uri
+## 3. Testarea parser-ului de XML-uri
 
 Am scris 23 de teste pentru parser-ul de XML-uri. Testele au fost scrise si pentru a testa functiile ce scriu pe disc obiectele asociate unor elemente XML cat si pentru functiile ce construiesc ierarhia de obiecte pe baza unui fisier XML.
 
