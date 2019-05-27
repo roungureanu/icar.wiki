@@ -91,22 +91,23 @@ In total exista 13 pagini:
 ## 4.2 Interfata de la linia de comanda
 Interactionarea cu utilizatorul la linia de comanda se realizeaza prin introducerea comenzilor cu sintaxa asemanatoare cu SQL. Modulul interactioneaza cu functiile care indeplinesc operatii pe baza de date si pe tabele, trateaza eventualele erori aparute si trimite utilizatorului mesajul cu rezultatul sau interogararea ceruta.
 
-Comenzi care interactioneaza cu baza de date:
+Comenzi care interactioneaza cu baza de date (modulul database_operations):
+- `CREATE DATABASE *DATABASE_NAME*` Se apeleaza functia create_database. Numele bazei de date trebuie sa fie format din caractere alfanumerice extrase cu expresii regulate "create database ([a-z 0-9]+)". In cazul unei erori de parsare se afiseaza mesajul "Parse exception". Alte erori afisate sunt tratate de functia apelata.
+- `DELETE DATABASE *DATABASE_NAME*` Comanda de stergere a bazei de date apeleaza functia delete_database. 
+- `CREATE TABLE *TABLE_NAME* (IN *DATABASE_NAME* ?) (*COLUMN_NAME_1* *COLUMN_TYPE_1* *COLUMN_SIZE_1*, ...)` Se apeleaza functia create_table. Structura unei coloane este exprimata prin trei valori: NAME TYPE SIZE, grupurile fiind separate prin virgula. Numai in cazul unei coloane de tip boolean este permisa lipsa valorii SIZE.
+- `DELETE TABLE *TABLE_NAME* (IN *DATABASE_NAME* ?)` Se apeleaza functia delete_database.
+- `RENAME TABLE *OLD_TABLE_NAME* INTO *NEW_TABLE_NAME* (IN *DATABASE_NAME* ?)` Se apeleaza functia rename_table.
+- `ALTER TABLE *TABLE_NAME* IN *DATABASE_NAME* DROP COLUMN *COLUMN_NAME*` Se apeleaza functia drop_column.
+- `ALTER TABLE *TABLE_NAME* IN *DATABASE_NAME* ADD COLUMN *COLUMN_NAME* *DATA_TYPE* *COLUMN_SIZE*` Se apeleaza functia add_column.
+- `ALTER TABLE *TABLE_NAME* IN *DATABASE_NAME* RENAME COLUMN *OLD_COLUMN_NAME* TO *NEW_COLUMN_NAME*` Se apeleaza functia rename_column.
 
-- `CREATE DATABASE *DATABASE_NAME*` Se apeleaza functia create_database. In cazul unei erori de parsare se afiseaza mesajul "Parse exception". Alte erori afisate sunt tratate de functia apelata.
-- `DELETE DATABASE *DATABASE_NAME*` 
-- `CREATE TABLE *TABLE_NAME* (IN *DATABASE_NAME* ?) (*COLUMN_NAME_1* *COLUMN_TYPE_1*, ...)`
-- `DELETE TABLE *TABLE_NAME* (IN *DATABASE_NAME* ?)`
-- `RENAME TABLE *OLD_TABLE_NAME* INTO *NEW_TABLE_NAME* (IN *DATABASE_NAME* ?)`
-- `ALTER TABLE *TABLE_NAME* IN *DATABASE_NAME* DROP COLUMN *COLUMN_NAME*`
-- `ALTER TABLE *TABLE_NAME* IN *DATABASE_NAME* ADD COLUMN *COLUMN_NAME* *DATA_TYPE* *COLUMN_SIZE*`
-- `ALTER TABLE *TABLE_NAME* IN *DATABASE_NAME* RENAME COLUMN *OLD_COLUMN_NAME* TO *NEW_COLUMN_NAME*`
-- `SET DATABASE *DATABASE_NAME*`
-- `INSERT INTO *TABLE_NAME* (*COLUMN_1*, *COLUMN_2*, ...) VALUES (*VALUE_1*, *VALUE_2*, ...)`
-- `SELECT *COLUMNS* FROM *TABLE_NAME* WHERE *COLUMN_1* *OP_1* *VALUE_!* *UNIQUE_OP_BOOL* *COLUMN_2* *OP_2* *VALUE_2* *UNIQUE_OP_BOOL* ...`
-- `UPDATE *TABLE_NAME* SET *COLUMN_1* = *VALUE_1*, *COLUMN_2* = *VALUE_2*, ... WHERE *CONDITION*`
-- `EXPORT *TABLE_NAME* IN *DATABASE_NAME* AT PATH *EXPORT_FILE_PATH*.xml`
-- `IMPORT *TABLE_NAME* IN *DATABASE_NAME* AT PATH *IMPORT_FILE_PATH*.xml`
+Comenzi care interactioneaza cu modului pentru operatii pe tabele (table_operatios):
+- `SET DATABASE *DATABASE_NAME*` Am creat o comanda separata pentru a evita specificarea bazei de date in fiecare comanda ulterioara. Astfel se pot realiza comenzi multiple pe aceeasi baza de date.
+- `INSERT INTO *TABLE_NAME* (*COLUMN_1*, *COLUMN_2*, ...) VALUES (*VALUE_1*, *VALUE_2*, ...)` In comanda INSERT, ca si in cele ulterioare, daca baza de date nu este specificata se afiseaza mesajul "No database is set. Use command:\nSET DATABASE *DATABASE_NAME*". Dupa parsare, se apeleaza functia insert.
+- `SELECT *COLUMNS* FROM *TABLE_NAME* WHERE *COLUMN_1* *OP_1* *VALUE_!* *UNIQUE_OP_BOOL* *COLUMN_2* *OP_2* *VALUE_2* *UNIQUE_OP_BOOL* ...` Dupa parsare, se apeleaza functia select.
+- `UPDATE *TABLE_NAME* SET *COLUMN_1* = *VALUE_1*, *COLUMN_2* = *VALUE_2*, ... WHERE *CONDITION*` Dupa parsare, se apeleaza functia update.
+- `EXPORT *TABLE_NAME* IN *DATABASE_NAME* AT PATH *EXPORT_FILE_PATH*.xml` Dupa parsare, se apeleaza functia export.
+- `IMPORT *TABLE_NAME* IN *DATABASE_NAME* AT PATH *IMPORT_FILE_PATH*.xml` Dupa parsare, se apeleaza functia import.
 
 ### Popa Ileana
 
