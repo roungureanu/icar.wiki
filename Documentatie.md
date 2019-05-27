@@ -247,9 +247,16 @@ Pentru cele 13 pagini s-au scris urmatoarele teste
 - Pagina pentru eliminat coloane
     => Teste pentru crearea paginii si pentru functia de callback
 
+### Ungureanu Robert-Mihail
+
 ## 4.2 Testarea interfetei de la linia de comanda
 
-### Ungureanu Robert-Mihail
+Testarea interfetei la lina de comanda foloseste mock-uri pentru functiile apelate pentru baza de date si tabele, astfel incat putem verifica daca acestea au fost apelate cu parametrii potriviti.
+
+- `test_create_database` 
+-- input "create database fruits"
+-- Functia create_database a fost apelata cu parametrul "fruits"
+
 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
