@@ -335,4 +335,3 @@ In cadrul interfetei grafice au fost folosite asertiuni, in special in functiile
 Am folosit asertiuni pentru asigurarea parsarii corecte. In cazul erorilor create de asertiuni in modulele apelate pentru baza de date si operatii pe tabele am prins erorile si le-am afisat utilizatorului.
 
 ### Popa Ileana
-### Popa Ileana
