@@ -254,9 +254,18 @@ Pentru cele 13 pagini s-au scris urmatoarele teste
 Testarea interfetei la lina de comanda foloseste mock-uri pentru functiile apelate pentru baza de date si tabele, astfel incat putem verifica daca acestea au fost apelate cu parametrii potriviti.
 
 - `test_create_database` 
--- input "create database fruits"
--- Functia create_database a fost apelata cu parametrul "fruits"
+Input "create database fruits". Functia create_database a fost apelata cu parametrul "fruits".
 
+- `test_delete_database`
+Input "delete database fruits". Functia delete_database a fost apelata cu parametrul "fruits".
+
+- `test_create_table`
+Input "create table dogs in friends (name text 20, age numeric 10, smart boolean)". Functia create_table a fost apelata cu parametrii "friends", "dogs", ["name", "age", "smart"], ['text', 'numeric', 'boolean'], [20, 10, 0].
+
+- `test_delete_table`
+Input "rename table pisici into dusmani in friends". Functia rename_table a fost apelata cu parametrii "friends", "pisici", "dusmani".
+
+- ``
 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
