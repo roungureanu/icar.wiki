@@ -263,9 +263,37 @@ Input "delete database fruits". Functia delete_database a fost apelata cu parame
 Input "create table dogs in friends (name text 20, age numeric 10, smart boolean)". Functia create_table a fost apelata cu parametrii "friends", "dogs", ["name", "age", "smart"], ['text', 'numeric', 'boolean'], [20, 10, 0].
 
 - `test_delete_table`
+Input "delete table pisici in friends". Functia delete_table a fost apelata cu parametrii "friends", "pisici".
+
+- `test_rename_table`
 Input "rename table pisici into dusmani in friends". Functia rename_table a fost apelata cu parametrii "friends", "pisici", "dusmani".
 
-- ``
+- `test_alter_table_drop_column`
+Input "alter table dogs in friends drop column smart". Functia remove_column a fost apelata cu parametrii "friends", "dogs", "smart".
+
+- `test_alter_table_add_column`
+Input "alter table dogs in friends add column size numeric 30". Functia add_column a fost apelata cu parametrii 'friends', 'dogs', 'size', 'numeric', '30'.
+
+- `test_alter_table_rename_column`
+Input alter table dogs in friends rename column size to weight. Functia rename_column a fost apelata cu parametrii 'friends', 'dogs', 'size', 'weight'.
+
+- `test_set_database`
+Input "set database test". "Current database: TEST ready for INSERT, SELECT, ...".
+
+- `test_insert`
+Input "insert into dogs (name, age, weight, colour) values (toto, 12, 10, white)". Functia insert din table_operations este apelata cu ['NAME', 'AGE', 'WEIGHT', 'COLOUR'], ['toto', '12', '10', 'white'].
+
+- `test_select`
+Input "select name, weight, colour from dogs where name eq toto and age lt 15". Functia select din table_operations este apelata cu {'op_bool': 'AND', 'NAME': {'operator': 'EQ', 'value': 'toto'}, 'AGE': {'operator': 'LT', 'value': '15'}}, ['NAME', 'WEIGHT', 'COLOUR'].
+
+- `test_update`
+Input "update dogs set name = toto where name eq tototo". Functia update din table_operations este apelata cu parametrii {'op_bool': '', 'NAME': {'operator': 'EQ', 'value': 'tototo'}}, ['NAME'], ['toto'].
+
+- `test_export`
+Input "export dogs in friends at path path\\myexport.xml". Functia export din table_operations este apelata cu parametrul 'path\\myexport.xml'.
+
+- `test_import`
+Input "import generic_dogs in friends at path path\\myimport.xml". Functia import_ din table_opearations este apelata cu parametrul 'path\\myimport.xml'.
 
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
