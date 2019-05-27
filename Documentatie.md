@@ -319,7 +319,7 @@ O alta verificare s-a facut pentru a vedea daca s-a sters o linie dupa operatia 
 
 ## 3. Utilizarea asertiunilor in parser-ul de XML-uri
 
-In parser-ul de XML-uri au fost folosite asertiuni pentru a valida ca fisierele la care se face import exista pe disc respectiv ca argumentele primite de catre functie au tipul de date necesar (cum ar fi caile fisierelor de pe disc sunt de tip string).
+In parser-ul de XML-uri au fost folosite asertiuni pentru a valida ca fisierele la care se face import exista pe disc respectiv ca argumentele primite de catre functii au tipul de date necesar (cum ar fi caile fisierelor de pe disc sunt de tip string).
 
 ### Ungureanu Robert-Mihail
 
