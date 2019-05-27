@@ -295,6 +295,8 @@ Input "export dogs in friends at path path\\myexport.xml". Functia export din ta
 - `test_import`
 Input "import generic_dogs in friends at path path\\myimport.xml". Functia import_ din table_opearations este apelata cu parametrul 'path\\myimport.xml'.
 
+### Popa Ileana
+
 # Etapa 3 - Utilizarea asertiunilor
 ## 1. Utilizarea aseriunilor in modulul de management al bazei de date
 Asertiunile folosite in cadrul acestui modul au folosit la verificarea parametrilor, spre exemplu:
