@@ -1,6 +1,6 @@
 # Descriere
-Aplicatia noastra face managementul unei baze de date. Aceasta a fost dezvoltata folosind limbajul de programare Python. O baza de date este un dosar pe disc ce contine fisere in formatul csv care contin valorile din tabele si fisiere cu metadatele asociate unei tabele. 
-Testarea s-a facut cu ajutorul modulului unittest din python, care suporta si mocking-ul, code coverage-ul a fost verificat folosidn modulul coverage iar etapa de asertiuni a fost realizata folosind asertiunile prezente in limbajul Python.
+Aplicatia noastra face managementul unei baze de date. Aceasta a fost dezvoltata folosind limbajul de programare Python. O baza de date este un dosar pe disc ce contine fisiere in formatul csv care contin valorile din tabele si fisiere cu metadatele asociate unei tabele. 
+Testarea s-a facut cu ajutorul modulului unittest din python, care suporta si mocking-ul, code coverage-ul a fost verificat folosidnd modulul coverage iar etapa de asertiuni a fost realizata folosind asertiunile prezente in limbajul Python.
 
 ***
 
@@ -89,7 +89,9 @@ In total exista 13 pagini:
 ### Ungureanu Robert-Mihail
 
 ## 4.2 Interfata de la linia de comanda
+Interactionarea cu utilizatorul la linia de comanda se realizeaza prin introducerea comenzilor cu sintaxa asemanatoare cu SQL. Modulul interactioneaza cu functiile care indeplinesc operatii pe baza de date si pe tabele, trateaza eventualele erori aparute si trimite utilizatorului mesajul cu rezultatul sau interogararea ceruta.
 
+### Popa Ileana
 # Etapa 2 - Testare
 ## 1. Testarea modulelor de management al bazei de date
 In cadrul acestui modul, au fost adaugate 57 de unit-teste. In continuare, vom prezenta testele pentru fiecare functie implementata alaturi de rezultatul asteptat al functiei apelate.
